@@ -8,6 +8,56 @@
   <link rel="shortcut icon" href="images/gift.png" type="image/x-icon">
   <link rel="stylesheet" href="css/style.css">
 
+  <style>
+  /* Judul: dikecilkan sedikit supaya "To ..." dan "From: ..." muat di atas bunga */
+  h1.title {
+    font-size: clamp(26px, 4.2vmin, 56px);
+    line-height: 1.1;
+  }
+
+  .from {
+    font-size: 0.5em;
+    display: inline-block;
+    margin-top: 0;
+    line-height: 1;
+  }
+
+  /* Kotak pesan di bawah */
+  #pesan {
+    position: fixed;
+    left: 50%;
+    bottom: 3vh;
+    transform: translateX(-50%);
+    width: min(94%, 1100px);
+    max-height: 50vh;
+    overflow-y: auto;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+    padding: 14px 22px;
+    border-radius: 16px;
+    background: rgba(0, 0, 0, 0.55);
+    backdrop-filter: blur(4px);
+    color: #fff;
+    font-family: 'Segoe UI', system-ui, sans-serif;
+    font-size: clamp(12px, 1vw, 15px);
+    line-height: 1.5;
+    text-align: center;
+    white-space: normal;
+    z-index: 10;
+    opacity: 0;
+    transition: opacity 1.5s ease;
+  }
+  #pesan::-webkit-scrollbar { display: none; }
+  #pesan.show { opacity: 1; }
+
+  #pesan p { margin: 0 0 0.55em; }
+  #pesan p:last-child { margin-bottom: 0; }
+
+  @media (max-width: 600px) {
+    #pesan { max-height: 60vh; }
+  }
+</style>
+
   <!-- Document Title -->
   <title>FLOWERS</title>
 </head>
@@ -316,9 +366,11 @@
 
   <!-- Title -->
   <h1 class="title"><span id="title"></span></h1>
+  <p id="pesan"></p>
+
+  <!-- Import Javascript -->
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
 </body>
 
 </html>
-
-<!-- Import Javascript -->
-<script src="js/main.js"></script>
